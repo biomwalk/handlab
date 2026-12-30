@@ -1,0 +1,17 @@
+node_modules/
+public/wasm/
+public/*.task
+dist/
+.DS_Store
+.env
+.env.*
+*.p12
+*.pfx
+*.key
+*.pem
+*.mobileprovision
+
+/Handlab Practice.app/
+
+/.build/
+.handlab-build-*/

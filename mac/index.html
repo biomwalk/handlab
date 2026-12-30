@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; connect-src blob:; script-src 'self' file: blob: 'unsafe-eval'; style-src 'unsafe-inline'"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        color: #f5f6fa;
+        background: #0d1015;
+        font: 14px -apple-system;
+        margin: 16px 22px;
+        user-select: none;
+      }
+      h1 {
+        font-size: 24px;
+        letter-spacing: -0.8px;
+        margin: 0;
+      }
+      h2 {
+        font-size: 17px;
+        margin: 0 0 13px;
+      }
+      p {
+        color: #b7bfcd;
+        line-height: 1.5;
+        margin: 9px 0;
+      }
+      header,
+      footer,
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 1fr 304px;
+        gap: 14px;
+        margin: 12px 0;
+      }
+      section,
+      aside,
+      footer {
+        border: 1px solid #303640;
+        border-radius: 14px;
+        background: #171b22;
+        padding: 14px;
+      }
+      canvas {
+        width: 100%;
+        display: block;
+        background:
+          radial-gradient(#27313b 1px, transparent 1px) center/16px 16px,
+          #101419;
+        border-radius: 10px;
+      }
+      button {
+        font: 600 14px -apple-system;
+        color: #f0f3fc;
+        background: #282e39;
+        border: 1px solid #384051;
+        border-radius: 9px;
+        padding: 10px 14px;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      button:hover:enabled {
+        filter: brightness(1.15);
+      }
+      #arm,
+      #camera {
+        color: #0c2921;
+        background: #63ecc4;
+        border-color: transparent;
+      }
+      #arm.active,
+      #camera.active {
+        color: #ffb7be;
+        background: #432634;
+      }
+      #badge,
+      kbd {
+        display: inline-block;
+        border-radius: 7px;
+        padding: 6px 10px;
+        background: #2a303b;
+        font: 600 13px -apple-system;
+      }
+      #badge.on,
+      kbd.on {
+        background: #62edc6;
+        color: #0d2529;
+      }
+      #keys {
+        display: flex;
+        gap: 6px;
+      }
+      #keys kbd {
+        min-width: 35px;
+        text-align: center;
+      }
+      #selectRow {
+        margin: 10px 0 14px;
+        font-size: 13px;
+        color: #c7cfdd;
+        gap: 10px;
+      }
+      #selectPinch {
+        flex: 1;
+        accent-color: #bf9aff;
+      }
+      #selectValue {
+        color: #cfbaff;
+        width: 26px;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      #mouth {
+        justify-content: flex-start;
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid #303640;
+        font-size: 13px;
+        color: #c9d3e3;
+      }
+      #mouth button {
+        font-size: 13px;
+        padding: 6px 10px;
+        white-space: nowrap;
+      }
+      #mouthFeedback {
+        flex: 1;
+      }
+      #mouthProgress {
+        display: block;
+        margin-top: 6px;
+        width: 100%;
+        height: 6px;
+        accent-color: #62edc6;
+      }
+      #bCounts {
+        font-size: 12px;
+        color: #b7bfcd;
+        margin-top: 6px;
+        font-variant-numeric: tabular-nums;
+      }
+      #curls label {
+        display: grid;
+        grid-template-columns: 97px 1fr 25px;
+        margin: 0;
+        height: 26px;
+        font-size: 13px;
+        color: #c7cfdd;
+      }
+      #curls label:first-child,
+      #curls label:last-child {
+        font-weight: 600;
+        color: #f5f6fa;
+      }
+      #curls label:last-child {
+        margin-top: 4px;
+        border-top: 1px solid #303640;
+        padding-top: 5px;
+      }
+      #curls label:last-child input {
+        accent-color: #bf9aff;
+      }
+      #curls input {
+        width: 100%;
+        margin: 0;
+      }
+      #curls output {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      #resetCurls,
+      summary {
+        color: #bca4ff;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      #resetCurls {
+        padding: 3px 8px;
+      }
+      aside p {
+        font-size: 13px;
+        line-height: 1.36;
+        margin: 6px 0;
+      }
+      aside label {
+        margin: 8px 0 0;
+      }
+      aside hr {
+        margin: 11px 0;
+      }
+      aside h2 {
+        margin-bottom: 8px;
+      }
+      details {
+        margin-top: 7px;
+      }
+      #status {
+        color: #bca4ff;
+        min-height: 21px;
+      }
+      label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 7px;
+        margin: 13px 0 3px;
+      }
+      input {
+        accent-color: #62edc6;
+        width: 110px;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid #303640;
+        margin: 17px 0;
+      }
+      footer strong {
+        display: block;
+        margin-bottom: 5px;
+      }
+      #arm {
+        min-width: 145px;
+      }
+      b {
+        color: #f1f4fb;
+      }
+      #hint {
+        color: #ccd4e1;
+        font-size: 13px;
+      }
+      #stop {
+        color: #ffcfac;
+      }
+      #permissions {
+        width: 100%;
+        font-size: 13px;
+      }
+      #buttons {
+        margin: 15px 0 10px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      #ruler {
+        margin: 20px auto 0;
+        height: 12px;
+        border-inline: 2px solid #63ecc4;
+        background: linear-gradient(#63ecc4, #63ecc4) center / 100% 2px
+          no-repeat;
+        text-align: center;
+        color: #63ecc4;
+        font-size: 12px;
+        line-height: 12px;
+      }
+      #ruler span {
+        background: #171b22;
+        padding: 0 9px;
+      }
+      #rangeValue {
+        color: #63ecc4;
+        font-variant-numeric: tabular-nums;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Handlab Practice</h1>
+      <span id="badge">Disarmed</span>
+    </header>
+    <main>
+      <section>
+        <canvas width="960" height="540"></canvas>
+        <p id="status">Loading local hand tracking…</p>
+        <div class="row" id="buttons">
+          <div id="keys">
+            <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd><kbd>R</kbd><kbd>D</kbd
+            ><kbd>F</kbd><kbd>Move</kbd><kbd>Select</kbd><kbd id="bKey">B</kbd>
+          </div>
+          <span id="fps"></span>
+        </div>
+        <label id="selectRow">
+          <b>Select · Left click</b>
+          <span>Thumb + index</span>
+          <input
+            id="selectPinch"
+            type="range"
+            value="75"
+            aria-label="Right hand Select sensitivity"
+            aria-describedby="selectHint"
+          />
+          <output id="selectValue" for="selectPinch">75</output>
+          <span id="selectHint">Higher = lighter pinch</span>
+        </label>
+        <div class="row">
+          <button disabled id="camera">Start camera</button
+          ><button disabled id="center">Recenter</button
+          ><select id="mode">
+            <option>Laser</option>
+            <option>Fingertip</option>
+            <option>Touchscreen</option>
+            <option>Mouse</option>
+          </select>
+        </div>
+        <div id="ruler" hidden><span>3 in reference</span></div>
+        <div class="row" id="mouth">
+          <button disabled id="tongue">Set up B</button>
+          <div id="mouthFeedback">
+            <span id="mouthStatus" role="status"
+              >Tongue tracking off · Start the camera to set up B.</span
+            >
+            <progress
+              hidden
+              id="mouthProgress"
+              aria-label="Tongue setup progress"
+              max="1"
+            ></progress>
+          </div>
+        </div>
+        <div id="bCounts" hidden></div>
+      </section>
+      <aside>
+        <h2>Practice Tool only</h2>
+        <div id="touchHelp" hidden>
+          <label
+            >Calibration
+            <select id="method">
+              <option value="short">3-inch span</option>
+              <option value="corners">Four corners</option>
+            </select>
+          </label>
+          <p id="shortHelp">
+            Hold your right index at the left edge, thumb apart. When the ring
+            fills, move <b>3 inches right</b> and hold level at the same depth.
+          </p>
+          <p id="cornerHelp" hidden>
+            Trace a rectangle at a comfortable distance. Hold each corner until
+            the ring fills, starting at the top left and going clockwise.
+          </p>
+        </div>
+        <details id="guide">
+          <summary>Gesture guide</summary>
+          <p id="mouseHelp" hidden>
+            <b>Mouse mode</b> tracks one hand. Keep only your casting hand in
+            view. Aim and click with your mouse.<br />
+            Fold your <b>thumb</b> for Q.<br />
+            Curl <b>index, middle, ring</b> for W, E, R.<br />
+            Curl your <b>pinky</b> for D.<br />
+            Use the keyboard for F.
+          </p>
+          <p id="gestureHelp">
+            <b>Right index</b> aims the cursor.<br /><b>Thumb + middle</b> holds
+            right-click to move or attack.<br /><b>Thumb + index</b> holds
+            left-click to select or confirm.<br /><b>Left thumb</b> folds in for
+            Q.<br />
+            <b>Index, middle, ring</b> curl for W, E, R.<br />
+            <b>Left pinky</b> curls for D.<br /><b>Right pinky</b>
+            curls for F.
+          </p>
+        </details>
+        <hr />
+        <div class="row">
+          <b>Curl sensitivity</b><button id="resetCurls">Reset curls</button>
+        </div>
+        <p>Lower values require a deeper curl.</p>
+        <div id="curls"></div>
+        <hr />
+        <label id="gainRow"
+          >Aim sensitivity<input id="gain" type="range" value="50"
+        /></label>
+        <label id="rangeRow" hidden>
+          <span
+            >Hand range
+            <output id="rangeValue" for="reach">3.0 in</output></span
+          >
+          <input
+            id="reach"
+            type="range"
+            min="1"
+            max="4"
+            step="0.1"
+            value="3"
+            aria-label="Hand range in inches"
+          />
+        </label>
+        <label>Smoothing<input id="smooth" type="range" value="40" /></label>
+        <hr />
+        <button id="permissions">Allow Accessibility</button>
+        <p id="game">Checking for a League match…</p>
+      </aside>
+    </main>
+    <footer>
+      <div>
+        <strong id="stop">⌘ ⌥ K disarms immediately</strong
+        ><span id="hint">Start the camera to preview your gestures.</span>
+      </div>
+      <button id="arm" disabled>Arm for practice</button>
+    </footer>
+    <p>
+      Either hand works on its own. Choose <b>Mouse</b> to keep your physical
+      mouse in control and cast with one hand.<br />
+      Arm only after entering Practice Tool. Handlab checks the focused game
+      window but cannot identify the game mode or chat. Disarm before typing.
+      Switching away pauses input. Returning to this match resumes it
+      automatically.
+    </p>
+    <script src="data.js"></script>
+    <script src="panel.js"></script>
+  </body>
+</html>

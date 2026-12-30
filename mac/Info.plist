@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>HandlabPractice</string>
+<key>CFBundleName</key><string>Handlab Practice</string>
+<key>CFBundleIdentifier</key><string>local.handlab.practice</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleShortVersionString</key><string>1.0</string>
+<key>NSCameraUsageDescription</key><string>Track hands and optional tongue gestures locally for cursor and key controls in League practice.</string>
+<key>NSHighResolutionCapable</key><true/>
+</dict></plist>

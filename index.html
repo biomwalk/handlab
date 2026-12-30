@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c0e12" />
+    <link rel="icon" href="/mark.svg" />
+    <title>Handlab · Tracking playground</title>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <div class="logo">
+          <img width="35" height="35" alt="" src="/mark.svg" />Handlab
+        </div>
+        <nav>
+          <button id="help"><i data-lucide="circle-help"></i>How to play</button
+          ><span></span
+          ><button id="settings">
+            <i data-lucide="settings-2"></i>Settings
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="row heading">
+        <h1>Tracking playground</h1>
+        <div class="actions">
+          <button class="secondary" id="demo">
+            <i data-lucide="play"></i>Try demo
+          </button>
+          <button class="primary" id="camera">
+            <i data-lucide="video"></i>Start camera
+          </button>
+        </div>
+      </div>
+      <div class="desk">
+        <section class="panel arena" aria-label="Practice area">
+          <div id="stage">
+            <video muted autoplay playsinline></video>
+            <div class="grid"></div>
+            <div id="guide"></div>
+            <canvas id="screen" aria-label="Aim at the moving target"></canvas>
+            <div id="moveStatus" hidden>
+              <svg
+                viewBox="0 0 20 24"
+                fill="none"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <rect x="2" y="1" width="16" height="22" rx="8" />
+                <path d="M10 2v9H3V8a7 7 0 0 1 7-6Z" fill="currentColor" />
+                <path d="M10 11h8" /></svg
+              ><span>Left click</span>
+            </div>
+            <div class="hud row">
+              <span id="status"><b></b><span>Camera off</span></span>
+              <div class="tools">
+                <span id="fps"
+                  ><i data-lucide="activity"></i><span>– FPS</span></span
+                >
+                <button
+                  aria-label="Expand practice area"
+                  title="Expand practice area"
+                  id="expand"
+                >
+                  <i data-lucide="maximize"></i>
+                </button>
+              </div>
+            </div>
+            <div id="prompt" role="status" hidden></div>
+            <button id="leave" hidden>Stop</button>
+          </div>
+          <div class="stats">
+            <div>
+              <i data-lucide="zap"></i><span>Casts</span
+              ><strong id="casts">0</strong>
+            </div>
+            <div>
+              <i data-lucide="target"></i><span>Hits</span
+              ><strong id="hits">0</strong>
+            </div>
+            <div>
+              <i data-lucide="crosshair"></i><span>Accuracy</span
+              ><strong id="accuracy">—</strong>
+            </div>
+            <button
+              id="reset"
+              title="Reset session stats"
+              aria-label="Reset session stats"
+            >
+              <i data-lucide="rotate-ccw"></i><span>Reset</span>
+            </button>
+          </div>
+        </section>
+        <aside class="panel">
+          <section class="abilities">
+            <div class="row">
+              <h2><i data-lucide="hand"></i>Abilities</h2>
+              <span class="state" id="ls">Idle</span>
+            </div>
+            <p id="fingerHint">Curl a finger to cast an ability.</p>
+            <div class="keys"></div>
+            <div class="spells"></div>
+            <details class="curl-controls">
+              <summary>Curl sensitivity</summary>
+              <p>Lower values require a deeper curl.</p>
+              <div id="curls"></div>
+            </details>
+          </section>
+          <section class="aim">
+            <div class="row">
+              <h2><i data-lucide="scan"></i>Aiming</h2>
+              <span class="state" id="rs">Idle</span>
+            </div>
+            <div class="tabs">
+              <button id="laser" aria-pressed="true">
+                <i data-lucide="navigation"></i>Laser
+              </button>
+              <button id="hand" aria-pressed="false">
+                <i data-lucide="pointer"></i>Fingertip
+              </button>
+              <button id="eyes" aria-pressed="false">
+                <i data-lucide="eye"></i>Eyes
+              </button>
+            </div>
+            <p id="aimHint">
+              Point your right index finger at the center. Hold still, then
+              rotate your wrist to aim.
+            </p>
+            <p id="moveHint">
+              <strong>Move</strong> Tap your right thumb to your middle finger.
+              Hold to steer.
+            </p>
+            <div id="laserControls" hidden>
+              <button
+                id="recenter"
+                class="secondary"
+                title="Recenter laser (C)"
+              >
+                <i data-lucide="crosshair"></i>Recenter <kbd>C</kbd>
+              </button>
+            </div>
+            <div id="eyeControls" hidden>
+              <button class="secondary" id="calibrate">Calibrate eyes</button
+              ><span id="error"></span>
+            </div>
+            <label for="smooth">Aim smoothing<output></output></label>
+            <input
+              type="range"
+              id="smooth"
+              value="40"
+              aria-label="Aim smoothing"
+            />
+          </section>
+        </aside>
+      </div>
+      <footer>
+        <span
+          ><i data-lucide="shield-check"></i>Camera stays private. All tracking
+          runs on this device.</span
+        ><span id="timing"></span>
+      </footer>
+    </main>
+    <dialog id="info">
+      <div class="row">
+        <h2>How to play</h2>
+        <button aria-label="Close" class="close">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <p>
+        Start the camera and allow access. Sit in even light with both palms
+        facing the camera. The preview is mirrored. Rest your elbows on the desk
+        for steadier hands.
+      </p>
+      <h3>Cast abilities</h3>
+      <p>
+        Start with your fingers open. Fold your left thumb across your palm for
+        Q. Curl your left index for W, middle for E, ring for R and pinky for
+        D (Flash). Curl your right pinky for F (Ignite). Straighten each
+        finger to rearm it. Raise sensitivity for smaller bends.
+      </p>
+      <h3>Move your character</h3>
+      <p>
+        Aim with your right index finger. Tap your right thumb and middle
+        fingertip together for a left click. Your character walks to that spot.
+        Keep them touching to follow the cursor. Release to finish walking to
+        the last spot. You can cast while moving.
+      </p>
+      <h3>Aim and shoot</h3>
+      <p>
+        In Laser mode, point your right index finger at the center dot with your
+        thumb apart. Hold it steady until the ring fills. Rotate your wrist to
+        steer the beam. The target glows mint when you're on it. Press C to
+        center again. Adjust hand aim sensitivity in Settings to change how far
+        the beam travels.
+      </p>
+      <p>
+        In Fingertip mode, move your right index finger across the right half of
+        the preview. In either mode, pinch thumb and index to fire, then
+        separate them. Any cast also shoots if you have an aim point.
+      </p>
+      <h3>Try eye aiming</h3>
+      <p>
+        Select Eyes, then calibrate. Hold your head still and follow the dots
+        with your eyes. The last four dots test precision. Recalibrate after
+        changing position or window size. Pinch or cast to fire.
+      </p>
+      <h3>Compare your runs</h3>
+      <p>
+        Accuracy is hits divided by aimed shots. Casts count finger presses even
+        without an aim point. Reset clears the counters and returns your
+        character to its starting point. In demo mode click to move or hold to
+        steer. Use Space or right-click to shoot and QWER, D or F to cast.
+        Nothing controls other apps.
+      </p>
+    </dialog>
+    <dialog id="options">
+      <div class="row">
+        <h2>Settings</h2>
+        <button aria-label="Close" class="close">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <label
+        >Show camera background<input type="checkbox" id="feed" checked
+      /></label>
+      <label
+        >Show tracking landmarks<input type="checkbox" id="bones" checked
+      /></label>
+      <label>Swap hand assignments<input type="checkbox" id="swap" /></label>
+      <label for="speed">Target speed<output></output></label>
+      <input type="range" id="speed" value="30" />
+      <label for="size">Target size<output></output></label>
+      <input type="range" id="size" value="50" min="20" max="90" />
+      <label for="gain">Hand aim sensitivity<output></output></label>
+      <input type="range" id="gain" value="50" />
+      <button id="defaults" class="secondary">Restore defaults</button>
+    </dialog>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "handlab",
+  "version": "1.0.0",
+  "description": "A webcam gesture playground and a macOS practice controller for League of Legends.",
+  "scripts": {
+    "prepare": "node prepare.js",
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "test": "node --test",
+    "preview": "vite preview --host 127.0.0.1",
+    "check:browser": "node checks/playground.mjs",
+    "practice:build": "node mac/build.mjs",
+    "practice:test": "swiftc -module-cache-path /private/tmp/handlab-swift-modules mac/MatchWindow.swift mac/PracticeSession.swift checks/MatchWindowTest.swift -o /private/tmp/handlab-window-test && /private/tmp/handlab-window-test"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.1",
+    "@mediapipe/tasks-vision": "^0.10.35",
+    "lucide": "^1.97.0"
+  },
+  "private": true,
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "^1.66.1",
+    "vite": "^7.3.8"
+  }
+}
